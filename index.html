@@ -94,7 +94,7 @@ h1{font-weight:600;font-size:clamp(58px,6.6vw,104px);line-height:.93;letter-spac
 .kick{font-size:14px;font-weight:600;color:var(--berry2)}
 
 /* ---------- спектакли ---------- */
-.show{border-radius:var(--rxl);padding:var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(470px,auto) 300px;gap:var(--g)}
+.show{border-radius:var(--rxl);padding:var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;gap:var(--g)}
 .show+.show{margin-top:14px}
 .s-media{display:contents}
 .kl{background:radial-gradient(60% 80% at 0% 0%,#FFF5EC,rgba(255,245,236,0) 60%),linear-gradient(135deg,#FFE9D6,#FFD7B8)}
@@ -137,26 +137,29 @@ h1{font-weight:600;font-size:clamp(58px,6.6vw,104px);line-height:.93;letter-spac
 /* «Классики»: текст | афиша | фото, ниже промо | зал | отзыв */
 .kl .s-info{grid-column:1/7;grid-row:1}
 .kl .poster{grid-column:7/10;grid-row:1}
-.kl .k-pair{grid-column:10/13;grid-row:1}
+.kl .k-tall{grid-column:10/13;grid-row:1}
 .kl .vid{grid-column:1/7;grid-row:2}
-.kl .k-wide{grid-column:7/10;grid-row:2}
+.kl .k-arm{grid-column:7/10;grid-row:2}
 .kl .rev{grid-column:10/13;grid-row:2}
+/* фото нарезаны ровно под ячейку (лица целиком) — браузер ничего не режет наугад */
+.kl .k-arm,.trl .t-1,.trl .t-2,.trl .t-3{aspect-ratio:4/5}
+.k-tall img{object-position:50% 18%}
 /* «Такая разная любовь»: афиша | промо | текст, ниже три кадра | отзыв */
 .trl .poster{grid-column:1/4;grid-row:1}
 .trl .vid{grid-column:4/7;grid-row:1}
 .trl .s-info{grid-column:7/13;grid-row:1}
-.trl .t-sing{grid-column:1/4;grid-row:2}
-.trl .t-duet{grid-column:4/7;grid-row:2}
-.trl .t-piano{grid-column:7/10;grid-row:2}
+.trl .t-1{grid-column:1/4;grid-row:2}
+.trl .t-2{grid-column:4/7;grid-row:2}
+.trl .t-3{grid-column:7/10;grid-row:2}
 .trl .rev{grid-column:10/13;grid-row:2}
 
 /* ---------- праздники ---------- */
 .fest{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.f-card{border-radius:var(--rxl);padding:var(--g);display:grid;grid-template-rows:360px 1fr;gap:var(--g)}
+.f-card{border-radius:var(--rxl);padding:var(--g);display:grid;grid-template-rows:auto 1fr;gap:var(--g)}
+.f-card .m{aspect-ratio:1.3}
 .f-prog{background:radial-gradient(70% 60% at 100% 100%,#FFF8E2,rgba(255,248,226,0) 60%),linear-gradient(140deg,#FFF1C4,#FFE08E)}
 .f-host{background:radial-gradient(70% 60% at 0% 100%,#F7F3FF,rgba(247,243,255,0) 60%),linear-gradient(140deg,#EEE7FF,#D9CCFF)}
-.f-card .m img{object-position:50% 50%}
-.f-host .m img{object-position:50% 16%}
+.f-card .m img{object-position:50% 25%}
 .f-body{background:#fff;border-radius:var(--rlg);padding:34px 36px 32px;display:flex;flex-direction:column;gap:16px}
 .f-body h3,.k-box h3{font-size:28px;line-height:1.1;letter-spacing:-.025em;font-weight:600}
 .f-body p{color:var(--ink2);font-size:16.5px}
@@ -322,7 +325,6 @@ h1{font-weight:600;font-size:clamp(58px,6.6vw,104px);line-height:.93;letter-spac
   .rev p{font-size:17px}
   /* праздники */
   .fest{grid-template-columns:minmax(0,1fr);gap:12px}
-  .f-card{grid-template-rows:230px auto}
   .f-body{padding:22px 20px 20px;gap:13px}
   .f-body h3,.k-box h3{font-size:23px}
   .f-body p{font-size:15px}
@@ -446,12 +448,12 @@ h1{font-weight:600;font-size:clamp(58px,6.6vw,104px);line-height:.93;letter-spac
     </div>
     <div class="s-media">
       <figure class="m poster"><img src="assets/img/kl-poster-560.webp" srcset="assets/img/kl-poster-560.webp 560w, assets/img/kl-poster-900.webp 900w" sizes="(max-width: 760px) 200px, 22vw" width="900" height="1273" loading="lazy" decoding="async" alt="Афиша спектакля «Как любили русские классики?»"></figure>
-      <figure class="m ph k-pair"><img src="assets/img/kl-pair-560.webp" srcset="assets/img/kl-pair-560.webp 560w, assets/img/kl-pair-900.webp 900w" sizes="(max-width: 760px) 230px, 24vw" width="900" height="1125" loading="lazy" decoding="async" alt="Эльвира Цымбал и Николай Коротаев поют на сцене"></figure>
+      <figure class="m ph k-tall"><img src="assets/img/kl-letter-360.webp" srcset="assets/img/kl-letter-360.webp 360w, assets/img/kl-letter-600.webp 600w" sizes="(max-width: 760px) 230px, 300px" width="600" height="1132" loading="lazy" decoding="async" alt="Эльвира Цымбал читает письмо на спектакле «Как любили русские классики?»"></figure>
       <div class="m vid" id="kl-v">
         <video controls preload="none" poster="assets/img/kl-promo.webp" width="848" height="464"><source src="assets/video/kl-promo.mp4" type="video/mp4"></video>
         <button class="play" type="button"><span class="ib"><svg class="i f"><use href="#i-play"/></svg></span>Промо спектакля</button>
       </div>
-      <figure class="m ph k-wide"><img src="assets/img/kl-wide-720.webp" srcset="assets/img/kl-wide-720.webp 720w, assets/img/kl-wide-1200.webp 1200w" sizes="(max-width: 760px) 230px, 24vw" width="1200" height="893" loading="lazy" decoding="async" alt="Спектакль с живой музыкой: фортепиано и скрипка"></figure>
+      <figure class="m ph k-arm"><img src="assets/img/kl-arm-360.webp" srcset="assets/img/kl-arm-360.webp 360w, assets/img/kl-arm-600.webp 600w" sizes="(max-width: 760px) 230px, 300px" width="600" height="750" loading="lazy" decoding="async" alt="Эльвира Цымбал поёт на сцене, позади Николай Коротаев"></figure>
       <blockquote class="m rev"><p>На сцене двое, и&nbsp;они влюблены. Во&nbsp;время спектакля я&nbsp;не&nbsp;то что снимать, я&nbsp;дышать забывала.</p><cite>Дарья, зрительница</cite></blockquote>
     </div>
     <p class="swipe">Листайте вбок</p>
@@ -484,9 +486,9 @@ h1{font-weight:600;font-size:clamp(58px,6.6vw,104px);line-height:.93;letter-spac
         <video controls preload="none" poster="assets/img/trl-promo.webp" width="464" height="848"><source src="assets/video/trl-promo.mp4" type="video/mp4"></video>
         <button class="play" type="button"><span class="ib"><svg class="i f"><use href="#i-play"/></svg></span>Промо спектакля</button>
       </div>
-      <figure class="m ph t-sing"><img src="assets/img/trl-sing.webp" width="464" height="619" loading="lazy" decoding="async" alt="Эльвира Цымбал поёт на сцене"></figure>
-      <figure class="m ph t-duet"><img src="assets/img/trl-duet.webp" width="464" height="619" loading="lazy" decoding="async" alt="Николай Коротаев и Эльвира Цымбал в дуэте"></figure>
-      <figure class="m ph t-piano"><img src="assets/img/trl-piano.webp" width="464" height="618" loading="lazy" decoding="async" alt="Андрей Разин за роялем"></figure>
+      <figure class="m ph t-1"><img src="assets/img/trl-backstage.webp" width="464" height="580" loading="lazy" decoding="async" alt="Эльвира Цымбал перед спектаклем"></figure>
+      <figure class="m ph t-2"><img src="assets/img/trl-hands.webp" width="464" height="580" loading="lazy" decoding="async" alt="Эльвира Цымбал на сцене спектакля «Такая разная любовь»"></figure>
+      <figure class="m ph t-3"><img src="assets/img/trl-mic.webp" width="464" height="580" loading="lazy" decoding="async" alt="Эльвира Цымбал поёт"></figure>
       <blockquote class="m rev"><p>Благодарим сердечно за&nbsp;подаренные эмоции! Было очень ярко и&nbsp;впечатляюще!</p><cite>Анна, зрительница</cite></blockquote>
     </div>
     <p class="swipe">Листайте вбок</p>
@@ -500,7 +502,7 @@ h1{font-weight:600;font-size:clamp(58px,6.6vw,104px);line-height:.93;letter-spac
   </div>
   <div class="fest wrap">
     <article class="f-card f-prog rv">
-      <figure class="m ph"><img src="assets/img/host-stage-720.webp" srcset="assets/img/host-stage-720.webp 720w, assets/img/host-stage-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 48vw" width="1200" height="800" loading="lazy" decoding="async" alt="Эльвира Цымбал выступает на камерном вечере с роялем"></figure>
+      <figure class="m ph"><img src="assets/img/fest-sing-720.webp" srcset="assets/img/fest-sing-720.webp 720w, assets/img/fest-sing-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 48vw" width="1200" height="923" loading="lazy" decoding="async" alt="Эльвира Цымбал поёт на вечере"></figure>
       <div class="f-body">
         <h3>Программа для вашего праздника</h3>
         <p>Для уютных душевных праздников. Есть готовые программы, а&nbsp;можем собрать под ваш запрос на&nbsp;любую тему.</p>
@@ -516,7 +518,7 @@ h1{font-weight:600;font-size:clamp(58px,6.6vw,104px);line-height:.93;letter-spac
       </div>
     </article>
     <article class="f-card f-host rv" id="vedushchaya">
-      <figure class="m ph"><img src="assets/img/host-gold-640.webp" srcset="assets/img/host-gold-640.webp 640w, assets/img/host-gold-1024.webp 1024w" sizes="(max-width: 760px) 100vw, 48vw" width="1024" height="1280" loading="lazy" decoding="async" alt="Эльвира Цымбал ведёт вечер"></figure>
+      <figure class="m ph"><img src="assets/img/host-gold-640.webp" srcset="assets/img/host-gold-640.webp 640w, assets/img/host-gold-1024.webp 1024w" sizes="(max-width: 760px) 100vw, 48vw" width="1024" height="788" loading="lazy" decoding="async" alt="Эльвира Цымбал ведёт вечер"></figure>
       <div class="f-body">
         <h3>Ведущая вашего вечера</h3>
         <blockquote class="q">Люблю, когда каждое мероприятие, к&nbsp;которому я&nbsp;причастна, не&nbsp;похоже ни&nbsp;на&nbsp;какое другое.</blockquote>
@@ -576,7 +578,6 @@ h1{font-weight:600;font-size:clamp(58px,6.6vw,104px);line-height:.93;letter-spac
       <li class="r-card"><figure><img src="assets/img/role-lyudmila.webp" width="600" height="800" loading="lazy" decoding="async" alt=""><figcaption><b>Людмила Шарова</b><span>«Её друзья»</span></figcaption></figure></li>
       <li class="r-card"><figure><img src="assets/img/role-fevronia.webp" width="600" height="800" loading="lazy" decoding="async" alt=""><figcaption><b>Феврония</b><span>«Пётр и&nbsp;Феврония»</span></figcaption></figure></li>
       <li class="r-card"><figure><img src="assets/img/role-natasha.webp" width="600" height="800" loading="lazy" decoding="async" alt=""><figcaption><b>Наташа</b><span>«Над НЕ»</span></figcaption></figure></li>
-      <li class="r-card"><figure><img src="assets/img/role-elka.webp" width="600" height="800" loading="lazy" decoding="async" alt=""><figcaption><b>Элка</b><span>«Нежданно-негаданно»</span></figcaption></figure></li>
     </ul>
     <p class="swipe wrap">Листайте вбок</p>
   </div>
